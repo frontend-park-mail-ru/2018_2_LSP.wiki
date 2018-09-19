@@ -81,3 +81,23 @@ yaroslavperf@gmail.com
 | 200 | successfully result |
 | 400 | bad reuqest |
 | 401 | unauthorized |
+
+### /leaderboard
+---
+##### ***GET***
+**Summary:** returns leaderboard list for specific page
+
+**Description:** get leaderboard
+
+**Parameters**
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| page | query | page of leaderboard | No | integer |
+
+**Responses**
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | successfull result |
+| 401 | unauthorized |
