@@ -41,6 +41,7 @@ yaroslavperf@gmail.com
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
 | email | query | email address of user | Yes | string |
+| username | query | username of user | Yes | string |
 | firstname | query | first name of user | No | string |
 | lastname | query | last name of user | No | string |
 | password | query | user's password | Yes | string |
@@ -67,6 +68,13 @@ yaroslavperf@gmail.com
 | 200 | successfully logouted |
 | 400 | bad reuqest |
 
+**Security**
+
+| Security Schema | Scopes |
+| --- | --- |
+| signature | |
+| header.payload | |
+
 ### /user
 ---
 ##### ***GET***
@@ -78,9 +86,67 @@ yaroslavperf@gmail.com
 
 | Code | Description |
 | ---- | ----------- |
-| 200 | successfully result |
+| 200 | successfull result |
 | 400 | bad reuqest |
 | 401 | unauthorized |
+
+**Security**
+
+| Security Schema | Scopes |
+| --- | --- |
+| signature | |
+| header.payload | |
+
+##### ***PUT***
+**Summary:** update information about current user
+
+**Description:** update information about user
+
+**Parameters**
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| firstname | query | user's first name | No | string |
+| lastname | query | user's last name | No | string |
+| password | query | user's new password | No | string |
+| oldpassword | query | user's old password (required if new password passed) | No | string |
+
+**Responses**
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | successfull result |
+| 400 | bad reuqest |
+| 401 | unauthorized |
+
+**Security**
+
+| Security Schema | Scopes |
+| --- | --- |
+| signature | |
+| header.payload | |
+
+### /user/avatar
+---
+##### ***POST***
+**Summary:** update user's avatar
+
+**Description:** update user's avatar
+
+**Responses**
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | successfull result |
+| 400 | bad reuqest |
+| 401 | unauthorized |
+
+**Security**
+
+| Security Schema | Scopes |
+| --- | --- |
+| signature | |
+| header.payload | |
 
 ### /leaderboard
 ---
@@ -93,7 +159,7 @@ yaroslavperf@gmail.com
 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
-| page | query | page of leaderboard | No | integer |
+| page | query | page of leaderboard | Yes | integer |
 
 **Responses**
 
@@ -101,3 +167,10 @@ yaroslavperf@gmail.com
 | ---- | ----------- |
 | 200 | successfull result |
 | 401 | unauthorized |
+
+**Security**
+
+| Security Schema | Scopes |
+| --- | --- |
+| signature | |
+| header.payload | |
